@@ -58,3 +58,89 @@ Os tópicos são:
 * Reatribuição
 * Escopo
 * Sombreamento (Shadowing)
+
+---
+
+## 🎯 Mini Desafio: Praticando Variáveis
+
+Agora é hora de colocar a mão na massa! Vamos criar sua primeira função de teste em Move.
+
+### 📝 Objetivo
+Criar uma nova função de teste que demonstra seu entendimento sobre variáveis, constantes e os conceitos aprendidos.
+
+### 🚀 Passos do Desafio
+
+#### **Passo 1: Criar sua constante** ⭐
+Dentro do módulo `variables.move`, adicione uma nova constante:
+- Nome: `MEU_NUMERO_FAVORITO`
+- Tipo: `u64`
+- Valor: Escolha seu número favorito (ex: 42, 7, 100, etc.)
+
+```move
+const MEU_NUMERO_FAVORITO: u64 = 42; // Substitua 42 pelo seu número favorito
+```
+
+#### **Passo 2: Criar uma função de teste** ⭐⭐
+Crie uma nova função chamada `meu_teste_variaveis()` com o atributo `#[test]`:
+
+```move
+#[test]
+fun meu_teste_variaveis() {
+    // Seu código aqui
+}
+```
+
+#### **Passo 3: Trabalhar com variáveis** ⭐⭐⭐
+Dentro da sua função de teste, faça o seguinte:
+
+1. **Declare uma variável** `nome` com seu primeiro nome (use `utf8(b"SeuNome")`)
+2. **Use sua constante** para criar uma variável `dobro` que seja o dobro do `MEU_NUMERO_FAVORITO`
+3. **Crie uma tupla** com sua idade e ano atual usando declaração múltipla: `let (idade, ano) = (25, 2024);`
+4. **Pratique shadowing** redeclarando a variável `dobro` para ser o triplo do valor original
+5. **Imprima todos os valores** usando `print(&variavel)`
+
+#### **Exemplo de solução esperada:**
+```move
+#[test]
+fun meu_teste_variaveis() {
+    // 1. Declarando nome
+    let nome = utf8(b"Gustavo");
+    print(&nome);
+    
+    // 2. Usando a constante
+    let dobro = MEU_NUMERO_FAVORITO * 2;
+    print(&dobro);
+    
+    // 3. Declaração múltipla
+    let (idade, ano) = (25, 2024);
+    print(&idade);
+    print(&ano);
+    
+    // 4. Shadowing - transformando dobro em triplo
+    let dobro = MEU_NUMERO_FAVORITO * 3;
+    print(&dobro);
+}
+```
+
+### ✅ Como testar seu código
+
+1. Salve o arquivo `sources/variables.move`
+2. No terminal, execute:
+```sh
+sui move test
+```
+
+3. Você deve ver sua nova função de teste passar junto com a função `teste` original!
+
+### 🎓 Pontos de aprendizado
+Ao completar este desafio, você terá praticado:
+- ✅ Criar e usar constantes
+- ✅ Declarar variáveis com diferentes tipos
+- ✅ Usar declaração múltipla (tuplas)
+- ✅ Aplicar shadowing (sombreamento)
+- ✅ Trabalhar com strings usando `utf8()`
+- ✅ Usar a função `print()` para debug
+- ✅ Criar e executar testes em Move
+
+### 💡 Dica Extra
+Experimente criar um escopo `{}` dentro da sua função e declare variáveis que só existem dentro desse escopo. Tente acessá-las fora do escopo e veja o que acontece!

@@ -98,6 +98,175 @@ Tipos inteiros de um tamanho podem ser convertidos em tipos inteiros de outro ta
 
 As conversões não truncam. A conversão abortará se o resultado for muito grande para o tipo especificado.
 
+---
+
+## 🎯 Mini Desafio: Calculadora de Tipos Primitivos
+
+Hora de praticar operações aritméticas, comparações e conversões de tipos! Vamos criar uma mini calculadora.
+
+### 📝 Objetivo
+Criar funções de teste que demonstram operações matemáticas, comparações lógicas e conversões entre tipos primitivos.
+
+### 🚀 Passos do Desafio
+
+#### **Passo 1: Criar constantes matemáticas** ⭐
+Adicione constantes que serão usadas em cálculos:
+```move
+const BONUS_BASE: u64 = 50;
+const MULTIPLICADOR: u8 = 3;
+const NIVEL_MAXIMO: u16 = 100;
+```
+
+#### **Passo 2: Criar sua calculadora de pontos** ⭐⭐
+Crie uma função `calcular_pontos()` que:
+
+1. **Declare variáveis** para pontos iniciais (`u64`) e multiplicador local (`u8`)
+2. **Calcule** o total de pontos: `pontos_iniciais * (multiplicador as u64) + BONUS_BASE`
+3. **Use conversão (cast)** para fazer a multiplicação entre tipos diferentes
+4. **Imprima** o resultado
+
+```move
+#[test]
+fun calcular_pontos() {
+    use std::debug::print;
+    
+    let pontos_iniciais: u64 = 100;
+    let multiplicador: u8 = MULTIPLICADOR;
+    
+    // Conversão necessária: u8 -> u64
+    let total = pontos_iniciais * (multiplicador as u64) + BONUS_BASE;
+    print(&total); // [debug] 350
+}
+```
+
+#### **Passo 3: Sistema de níveis e experiência** ⭐⭐⭐
+Crie uma função `sistema_nivel()` que usa comparações:
+
+1. **Declare** `experiencia: u64 = 850`
+2. **Use operações** para calcular o nível: `experiencia / 100`
+3. **Compare** se o nível atingiu o máximo usando `>=`
+4. **Use operador lógico** `&&` para verificar múltiplas condições
+5. **Imprima** os resultados booleanos
+
+```move
+#[test]
+fun sistema_nivel() {
+    use std::debug::print;
+    
+    let experiencia: u64 = 850;
+    let nivel_atual = experiencia / 100; // 8
+    
+    // Conversão para comparar com NIVEL_MAXIMO
+    let nivel_maximo = nivel_atual >= (NIVEL_MAXIMO as u64);
+    print(&nivel_maximo); // [debug] false
+    
+    // Verificar se está entre nível 5 e 10
+    let nivel_intermediario = nivel_atual >= 5 && nivel_atual <= 10;
+    print(&nivel_intermediario); // [debug] true
+}
+```
+
+#### **Passo 4: Calculadora de tipos mistos** ⭐⭐⭐
+Crie `calculadora_avancada()` que trabalha com diferentes tamanhos de inteiros:
+
+1. **Declare** variáveis de tipos diferentes: `u8`, `u16`, `u32`, `u64`
+2. **Faça conversões** entre eles
+3. **Realize operações** matemáticas
+4. **Use literais hexadecimais** em pelo menos uma variável
+
+```move
+#[test]
+fun calculadora_avancada() {
+    use std::debug::print;
+    
+    // Diferentes tipos de inteiros
+    let pequeno: u8 = 50;
+    let medio: u16 = 1000;
+    let grande: u32 = 50_000;
+    let hex_valor: u32 = 0xFF; // 255 em decimal
+    
+    // Conversões e operações
+    let soma_convertida = (pequeno as u32) + (medio as u32) + grande;
+    print(&soma_convertida); // [debug] 51050
+    
+    // Operações com hexadecimal
+    let resultado_hex = hex_valor * 2;
+    print(&resultado_hex); // [debug] 510
+    
+    // Módulo e divisão
+    let resto = grande % 1000;
+    print(&resto); // [debug] 0
+}
+```
+
+#### **Passo 5: Lógica booleana avançada** ⭐⭐⭐⭐
+Crie `logica_booleana()` para praticar operadores lógicos:
+
+```move
+#[test]
+fun logica_booleana() {
+    use std::debug::print;
+    
+    let pontos = 150;
+    let nivel = 10;
+    let tem_bonus = true;
+    
+    // Combinando comparações e operadores lógicos
+    let pode_evoluir = pontos >= 100 && nivel >= 5;
+    print(&pode_evoluir); // [debug] true
+    
+    let precisa_melhorar = pontos < 100 || nivel < 5;
+    print(&precisa_melhorar); // [debug] false
+    
+    let condicao_especial = tem_bonus && (pontos > 100 || nivel > 15);
+    print(&condicao_especial); // [debug] true
+    
+    let inverso = !tem_bonus;
+    print(&inverso); // [debug] false
+}
+```
+
+### ✅ Como testar seu código
+
+1. Salve o arquivo `sources/tipos_primitivos.move`
+2. No terminal, execute:
+```sh
+sui move test
+```
+
+3. Todas as 4 funções de teste devem passar!
+
+### 🎓 Pontos de aprendizado
+Ao completar este desafio, você terá praticado:
+- ✅ Trabalhar com diferentes tamanhos de inteiros (`u8`, `u16`, `u32`, `u64`)
+- ✅ Realizar operações aritméticas (+, -, *, /, %)
+- ✅ Usar operadores de comparação (<, >, <=, >=, ==, !=)
+- ✅ Aplicar operadores lógicos (&&, ||, !)
+- ✅ Fazer conversões (cast) entre tipos: `(valor as tipo)`
+- ✅ Usar literais hexadecimais (0xFF, 0xCAFE)
+- ✅ Usar separadores de dígitos com `_` para melhorar legibilidade
+- ✅ Combinar múltiplas operações em expressões complexas
+
+### 💡 Desafio Extra
+Crie uma função que simula um sistema de recompensas:
+- Calcule pontos baseado em: `(nivel * 10) + (experiencia / 5)`
+- Adicione bônus de 50% se `nivel > 10`
+- Verifique se o jogador merece um "achievement" especial quando `pontos >= 500`
+- Use pelo menos 3 tipos diferentes de inteiros
+- Imprima todos os resultados intermediários
+
+### ⚠️ Importante
+Lembre-se: em Move, operações aritméticas **abortam** (param a execução) se:
+- Ocorrer overflow (resultado muito grande para o tipo)
+- Ocorrer underflow (resultado negativo em tipos sem sinal)
+- Divisão ou módulo por zero
+
+Sempre verifique os limites dos seus tipos!
+
+---
+
+**Parabéns! 🎉** Você dominou os tipos primitivos do Move e está pronto para estruturas mais complexas!
+
 |Sintaxe|Operação|Aborta se...|
 |---|---|---|
 |`(e as T)`| Converte a expressão inteira `e` em um inteiro de tipo `T`| `e` é muito grande para ser representado como `T`|
